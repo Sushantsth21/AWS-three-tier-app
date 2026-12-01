@@ -17,3 +17,8 @@ output "db_subnet_ids" {
   description = "Private db subnet IDs (for the RDS subnet group)"
   value       = aws_subnet.db[*].id
 }
+
+output "alb_dns_name" {
+  description = "DNS name of the ALB"
+  value       = aws_lb.main.dns_name
+}
