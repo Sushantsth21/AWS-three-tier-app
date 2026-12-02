@@ -21,3 +21,9 @@ variable "az_count" {
   type        = number
   default     = 2
 }
+
+variable "instance_type" {
+  description = "EC2 instance type for the application tier"
+  type        = string
+  default     = "t3.micro"
+}
