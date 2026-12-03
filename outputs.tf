@@ -25,5 +25,5 @@ output "alb_dns_name" {
 
 output "db_endpoint" {
   description = "Endpoint of the RDS database"
-  value       = aws_db_instance.default.endpoint
+  value       = aws_db_instance.main.endpoint
 }
