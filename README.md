@@ -7,8 +7,8 @@ ALB → Auto Scaling group → RDS Multi-AZ across 2 Availability Zones, with st
 ## Progress
 - [x] VPC + subnets (public / app / db tiers, 2 AZs, no NAT, S3 gateway endpoint)
 - [x] Security groups
-- [ ] ALB + Auto Scaling group
-- [ ] RDS Multi-AZ
+- [x] ALB + Auto Scaling group
+- [x] RDS Multi-AZ
 - [ ] S3 + CloudFront (OAC)
 - [ ] CloudWatch alarms
 - [ ] CI: GitHub Actions with OIDC

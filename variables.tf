@@ -27,3 +27,9 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
+
+variable "db_username" {
+  description = "Username for the RDS database"
+  type        = string
+  default     = "dbadmin"
+}
