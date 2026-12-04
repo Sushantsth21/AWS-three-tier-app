@@ -27,3 +27,8 @@ output "db_endpoint" {
   description = "Endpoint of the RDS database"
   value       = aws_db_instance.main.endpoint
 }
+
+output "cdn_domain_name" {
+  description = "Domain name for the CloudFront distribution"
+  value       = aws_cloudfront_distribution.main.domain_name
+}
