@@ -33,3 +33,9 @@ variable "db_username" {
   type        = string
   default     = "dbadmin"
 }
+
+variable "alert_email" {
+  description = "Email address to send alerts to"
+  type        = string
+  sensitive   = true
+}
