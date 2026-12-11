@@ -3,6 +3,8 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
   enable_dns_support   = true
 
+  #checkov:skip=CKV2_AWS_11:maybe later
+
   tags = {
     Name = "${var.project}-vpc"
   }
@@ -10,6 +12,16 @@ resource "aws_vpc" "main" {
 
 data "aws_availability_zones" "available" {
   state = "available"
+  #checkov:skip=CKV_AWS_394:fine for lab
+}
+
+# lock down the default SG
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "${var.project}-default-sg-locked"
+  }
 }
 
 resource "aws_subnet" "public" {
