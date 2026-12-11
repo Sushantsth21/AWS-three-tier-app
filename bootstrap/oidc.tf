@@ -1,13 +1,9 @@
 
 
 locals {
-  # Repos created after July 15, 2026 get GitHub's "immutable" sub claim:
-  #   repo:OWNER@OWNER_ID/REPO@REPO_ID:<context>
-  # IDs from https://api.github.com/repos/Sushantsth21/AWS-three-tier-app
-  # They never change, even if the repo is renamed, so a renamed or
-  # re-created repo with the same name can't take over this role.
+  # new repos use owner@id/repo@id format
   github_repo = "Sushantsth21@144493504/AWS-three-tier-app@1460850279"
-  state_key   = "three-tier/terraform.tfstate" # must match key in ../versions.tf
+  state_key   = "three-tier/terraform.tfstate" # same as versions.tf
 }
 
 

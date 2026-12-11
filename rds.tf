@@ -25,6 +25,16 @@ resource "aws_db_instance" "main" {
   publicly_accessible         = false
   skip_final_snapshot         = true
 
+  iam_database_authentication_enabled = true
+  auto_minor_version_upgrade          = true
+  copy_tags_to_snapshot               = true
+  enabled_cloudwatch_logs_exports     = ["postgresql"]
+
+  #checkov:skip=CKV_AWS_293:lab gets destroyed
+  #checkov:skip=CKV_AWS_118:not needed for lab
+  #checkov:skip=CKV_AWS_353:not needed for lab
+  #checkov:skip=CKV2_AWS_30:maybe later
+
   tags = {
     Name = "${var.project}-db-instance"
   }

@@ -39,4 +39,10 @@ resource "aws_autoscaling_group" "app" {
   vpc_zone_identifier = aws_subnet.app[*].id
   target_group_arns   = [aws_lb_target_group.app.arn]
 
+  # tag new instances too
+  tag {
+    key                 = "tier"
+    value               = "app"
+    propagate_at_launch = true
+  }
 }
