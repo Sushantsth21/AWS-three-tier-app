@@ -1,5 +1,7 @@
 resource "aws_sns_topic" "alerts" {
   name = "${var.project}-alerts"
+
+  #checkov:skip=CKV_AWS_26:aws/sns key blocks CloudWatch alarms
 }
 
 resource "aws_sns_topic_subscription" "alerts_email" {

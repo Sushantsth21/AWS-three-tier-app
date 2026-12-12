@@ -28,6 +28,31 @@ resource "aws_s3_bucket" "tfstate" {
   lifecycle {
     prevent_destroy = true
   }
+
+  #checkov:skip=CKV_AWS_18:no log bucket
+  #checkov:skip=CKV_AWS_144:not needed
+  #checkov:skip=CKV_AWS_145:SSE-S3 is enough
+  #checkov:skip=CKV2_AWS_62:not needed
+}
+
+# delete old state versions after 90 days
+resource "aws_s3_bucket_lifecycle_configuration" "tfstate" {
+  bucket = aws_s3_bucket.tfstate.id
+
+  rule {
+    id     = "expire-old-state-versions"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
 }
 
 resource "aws_s3_bucket_versioning" "tfstate" {

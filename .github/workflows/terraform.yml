@@ -55,8 +55,8 @@ jobs:
         with:
           directory: .
           framework: terraform
-          quiet: true # only show failed checks
-          soft_fail: true
+          quiet: true
+          soft_fail: false
 
  
   plan:
