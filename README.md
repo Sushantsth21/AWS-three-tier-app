@@ -11,42 +11,9 @@ If an app runs on one server in one Availability Zone (AZ), that single server o
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    user([User])
+![Architecture diagram](docs/architecture.png)
 
-    subgraph cdn[Global edge]
-        cf[CloudFront]
-    end
-    s3[(S3 bucket<br/>static files, private)]
-
-    subgraph vpc[VPC 10.0.0.0/16]
-        igw[Internet gateway]
-
-        subgraph az1[AZ 1]
-            pub1[Public subnet<br/>ALB node]
-            app1[App subnet<br/>EC2 t3.micro]
-            db1[(DB subnet<br/>RDS primary)]
-        end
-
-        subgraph az2[AZ 2]
-            pub2[Public subnet<br/>ALB node]
-            app2[App subnet<br/>EC2 t3.micro]
-            db2[(DB subnet<br/>RDS standby)]
-        end
-
-        s3ep[S3 gateway endpoint]
-    end
-
-    cw[CloudWatch alarms] --> sns[SNS] --> email([Email alert])
-
-    user -->|HTTPS| cf -->|OAC, signed requests| s3
-    user -->|HTTP :80| igw --> pub1 & pub2
-    pub1 & pub2 -->|:80| app1 & app2
-    app1 & app2 -->|:5432| db1
-    db1 -. sync replication .-> db2
-    app1 & app2 -->|dnf packages| s3ep
-```
+*Editable source: [`docs/architecture.drawio`](docs/architecture.drawio) (open it at [app.diagrams.net](https://app.diagrams.net)).*
 
 | Tier | What runs there | Reachable from |
 |---|---|---|
